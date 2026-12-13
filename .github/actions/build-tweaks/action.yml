@@ -188,7 +188,8 @@ runs:
       if: ${{ inputs.enable_youpip == 'true' }}
       shell: bash
       run: |
-        cd YouPiP && make clean package DEBUG=0 FINALPACKAGE=1
+        cp "$GITHUB_ACTION_PATH/Availability.m" YouPiP/YTLiteAvailability.m
+        cd YouPiP && make clean package DEBUG=0 FINALPACKAGE=1 YouPiP_OBJC_FILES=YTLiteAvailability.m
         mv packages/*.deb ../youpip.deb
 
     - name: Build YTUHD
